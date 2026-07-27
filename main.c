@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mumei <mumei@student.42.fr>                +#+  +:+       +#+        */
+/*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/15 17:46:09 by mumei             #+#    #+#             */
-/*   Updated: 2026/07/15 18:42:46 by mumei            ###   ########.fr       */
+/*   Created: 2026/07/05 20:49:17 by myazawa           #+#    #+#             */
+/*   Updated: 2026/07/27 21:03:59 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,4 +14,21 @@
 
 int	main(int argc, char **argv)
 {
+	int	i;
+
+	i = 1;
+	if (argc < 2)
+		return (0);
+	if (flag_sarch(argv[1]) == true)
+	{
+		check_repeat(argv, argc, 2);
+		stack_init(argv, 2);
+	}
+	else
+	{
+		check_repeat(argv, argc, 1);
+		stack_init(argv, 1);
+	}
+	ft_printf("a");
+	return (0);
 }
