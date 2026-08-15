@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putchar.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: myazawa <myazawa@student.42.fr>            +#+  +:+       +#+        */
+/*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 21:57:26 by myazawa           #+#    #+#             */
-/*   Updated: 2026/05/24 17:58:50 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/05 19:47:09 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar(char c)
+int	ft_putchar(char c, int fd)
 {
-	write(1, &c, 1);
+	write(fd, &c, 1);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 20:30:51 by myazawa           #+#    #+#             */
-/*   Updated: 2026/05/30 20:02:19 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/05 18:52:28 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static char	change(int n, int type)
 	return ('\0');
 }
 
-int	ft_putnbr_base(unsigned long n, unsigned long base)
+int	ft_putnbr_base(unsigned long n, unsigned long base, int fd)
 {
 	unsigned long	i;
 	int				count;
@@ -39,7 +39,7 @@ int	ft_putnbr_base(unsigned long n, unsigned long base)
 		i *= base;
 	while (i > 0)
 	{
-		ft_putchar(change(n / i, -1));
+		ft_putchar(change(n / i, -1), fd);
 		count++;
 		n %= i;
 		i /= base;
@@ -47,7 +47,7 @@ int	ft_putnbr_base(unsigned long n, unsigned long base)
 	return (count);
 }
 
-int	ft_putnbr_base_upper(unsigned int n, unsigned int base)
+int	ft_putnbr_base_upper(unsigned int n, unsigned int base, int fd)
 {
 	unsigned int	i;
 	int				count;
@@ -60,7 +60,7 @@ int	ft_putnbr_base_upper(unsigned int n, unsigned int base)
 		i *= base;
 	while (i > 0)
 	{
-		ft_putchar(change(n / i, 1));
+		ft_putchar(change(n / i, 1), fd);
 		count++;
 		n %= i;
 		i /= base;

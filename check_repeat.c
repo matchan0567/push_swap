@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 19:39:55 by myazawa           #+#    #+#             */
-/*   Updated: 2026/07/27 20:48:03 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/09 19:54:35 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	*make_seq(char **argv, int argc, int start)
 	seq = malloc(sizeof(int) * (size_t)argc);
 	if (!seq)
 	{
-		ft_printf(ERROR_MS);
+		ft_printf(2, ERROR_MS);
 		exit(1);
 	}
 	while (argv[i])
@@ -49,7 +49,7 @@ void	check_repeat(char **argv, int size, int start)
 		{
 			if (seq[i] == seq[j])
 			{
-				ft_printf(ERROR_MS);
+				ft_printf(2, ERROR_MS);
 				exit(1);
 			}
 			j++;

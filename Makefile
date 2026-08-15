@@ -3,20 +3,31 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC =	main.c \
+SRC =	adaptive.c \
+		bench.c \
 		check_repeat.c \
-		flag_sarch.c \
+		complex.c \
+		flag_search.c \
 		ft_atoi.c \
 		ft_lstadd_back.c \
+		ft_lstadd_front.c \
+		ft_lstlast.c \
 		ft_lstnew.c \
+		ft_lstsize.c \
 		ft_memset.c \
+		ft_sqrt.c \
 		ft_strcmp.c \
 		ft_strlen.c \
-		push_swap.c \
+		main.c \
+		medium.c \
+		mini_sort.c \
+		push.c \
+		reverse.c \
+		rotate.c \
 		simple.c \
 		stack_init.c \
-		swap.c\
-		ft_lstadd_front.c
+		swap.c
+
 PRINTF_SRC =	ft_printf/ft_printf.c \
 				ft_printf/ft_putchar.c \
 				ft_printf/ft_putnbr.c \
@@ -25,7 +36,6 @@ PRINTF_SRC =	ft_printf/ft_printf.c \
 				ft_printf/ft_putpointer.c \
 				ft_printf/ft_put_str.c \
 				ft_printf/ft_strcpy.c
-
 
 OBJ = $(SRC:.c=.o) $(PRINTF_SRC:.c=.o)
 

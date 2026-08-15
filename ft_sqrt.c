@@ -1,29 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   flag_sarch.c                                       :+:      :+:    :+:   */
+/*   ft_sqrt.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/22 19:04:53 by myazawa           #+#    #+#             */
-/*   Updated: 2026/07/27 20:59:06 by myazawa          ###   ########.fr       */
+/*   Created: 2026/04/04 19:04:55 by myazawa           #+#    #+#             */
+/*   Updated: 2026/08/09 20:20:29 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-bool	flag_sarch(char *argv)
+int	ft_sqrt(int nb)
 {
-	if (argv && argv[0])
-	{
-		if (ft_strcmp(argv, "--simple") == 0)
-			return (true);
-		if (ft_strcmp(argv, "--medium") == 0)
-			return (true);
-		if (ft_strcmp(argv, "--complex") == 0)
-			return (true);
-		if (ft_strcmp(argv, "--adaptive") == 0)
-			return (true);
-	}
-	return (false);
+	int	i;
+
+	i = 0;
+	while ((i + 1) * (i + 1) <= nb)
+		i++;
+	return (i);
 }

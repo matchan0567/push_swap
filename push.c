@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 21:42:24 by myazawa           #+#    #+#             */
-/*   Updated: 2026/07/27 21:47:22 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/09 20:16:40 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,22 @@ static void	push(t_stack **src, t_stack **dst)
 	ft_lstadd_front(dst, tmp);
 }
 
-void	pb(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b, t_stats *sts)
 {
+	if (!*a || !a)
+		return ;
 	push(a, b);
-	ft_printf("pb\n");
+	sts->pb++;
+	sts->total++;
+	ft_printf(1, "pb\n");
+}
+
+void	pa(t_stack **a, t_stack **b, t_stats *sts)
+{
+	if (!*b || !b)
+		return ;
+	push(b, a);
+	sts->pa++;
+	sts->total++;
+	ft_printf(1, "pa\n");
 }

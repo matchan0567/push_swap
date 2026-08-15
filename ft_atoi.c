@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 22:17:11 by myazawa           #+#    #+#             */
-/*   Updated: 2026/07/27 21:03:30 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/08 17:22:10 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@ static void	atoi_error_for_int(uint64_t nb, int sign)
 {
 	if (sign == 1 && nb > 2147483647)
 	{
-		ft_printf(ERROR_MS);
+		ft_printf(2, ERROR_MS);
 		exit(1);
 	}
 	if (sign == -1 && nb > 2147483648)
 	{
-		ft_printf(ERROR_MS);
+		ft_printf(2, ERROR_MS);
 		exit(1);
 	}
 }
@@ -30,21 +30,16 @@ static void	atoi_error_for_str(char *nptr, int index)
 {
 	if (!(nptr[index] >= '0' && nptr[index] <= '9'))
 	{
-		ft_printf(ERROR_MS);
+		ft_printf(2, ERROR_MS);
 		exit(1);
 	}
-	// if (nptr[index] == '0' && nptr[index + 1] != '\0')
-	// {
-	// 	ft_printf(ERROR_MS);
-	// 	exit(1);
-	// }
 }
 
 static void	atoi_error_end(char *nptr, int index)
 {
 	if (nptr[index] != '\0')
 	{
-		ft_printf(ERROR_MS);
+		ft_printf(2, ERROR_MS);
 		exit(1);
 	}
 }

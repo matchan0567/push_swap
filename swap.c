@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 20:50:41 by myazawa           #+#    #+#             */
-/*   Updated: 2026/07/27 21:47:30 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/09 20:16:17 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,27 @@ static void	swap(t_stack **stack)
 		trd->prev = fst;
 }
 
-void	sa(t_stack **a)
+void	sa(t_stack **a, t_stats *sts)
 {
 	swap(a);
-	ft_printf("sa\n");
+	sts->sa++;
+	sts->total++;
+	ft_printf(1, "sa\n");
+}
+
+void	sb(t_stack **b, t_stats *sts)
+{
+	swap(b);
+	sts->sb++;
+	sts->total++;
+	ft_printf(1, "sb\n");
+}
+
+void	ss(t_stack **a, t_stack **b, t_stats *sts)
+{
+	swap(a);
+	swap(b);
+	sts->ss++;
+	sts->total++;
+	ft_printf(1, "ss\n");
 }
