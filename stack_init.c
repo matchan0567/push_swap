@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/23 20:46:29 by myazawa           #+#    #+#             */
-/*   Updated: 2026/08/08 17:23:28 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/16 15:20:54 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ t_stack	*a(char **argv, int start)
 		new = ft_lstnew(value, i - start);
 		if (!new)
 		{
+			free(new);
 			ft_printf(2, ERROR_MS);
 			exit(1);
 		}
@@ -45,6 +46,7 @@ static int	*stack_to_ary(t_stack *a)
 	ary = malloc(sizeof(int) * ft_lstsize(a));
 	if (!ary)
 	{
+		free(ary);
 		ft_printf(2, ERROR_MS);
 		exit(1);
 	}

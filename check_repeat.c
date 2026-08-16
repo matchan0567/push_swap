@@ -6,18 +6,30 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 19:39:55 by myazawa           #+#    #+#             */
-/*   Updated: 2026/08/09 19:54:35 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/16 15:25:18 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+static void	validate_seq(char **argv, int start)
+{
+	int	i;
+
+	i = start;
+	while (argv[i])
+	{
+		ft_atoi(argv[i]);
+		i++;
+	}
+}
+
 static int	*make_seq(char **argv, int argc, int start)
 {
 	int	*seq;
 	int	i;
-	int	n;
 
+	validate_seq(argv, start);
 	i = start;
 	seq = malloc(sizeof(int) * (size_t)argc);
 	if (!seq)
@@ -27,8 +39,7 @@ static int	*make_seq(char **argv, int argc, int start)
 	}
 	while (argv[i])
 	{
-		n = ft_atoi(argv[i]);
-		seq[i - start] = n;
+		seq[i - start] = ft_atoi(argv[i]);
 		i++;
 	}
 	return (seq);
@@ -49,6 +60,7 @@ void	check_repeat(char **argv, int size, int start)
 		{
 			if (seq[i] == seq[j])
 			{
+				free(seq);
 				ft_printf(2, ERROR_MS);
 				exit(1);
 			}

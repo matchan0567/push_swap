@@ -6,29 +6,23 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/05 20:49:17 by myazawa           #+#    #+#             */
-/*   Updated: 2026/08/13 20:40:41 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/16 14:56:51 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	free_stack(t_stack **a, t_stack **b)
+static void	free_stack(t_stack **stack)
 {
 	t_stack	*tmp;
 
-	if (!a || !*a || !b || !*b)
+	if (!stack || !*stack)
 		return ;
-	while (*a)
+	while (*stack)
 	{
-		tmp = (*a)->next;
-		free(*a);
-		*a = tmp;
-	}
-	while (*b)
-	{
-		tmp = (*b)->next;
-		free(*b);
-		*b = tmp;
+		tmp = (*stack)->next;
+		free(*stack);
+		*stack = tmp;
 	}
 }
 
@@ -54,9 +48,8 @@ int	main(int argc, char **argv)
 	a_stack = a(argv, start_index);
 	b_stack = NULL;
 	decide_index(a_stack);
-	if (disorder(a_stack, ft_lstsize(a_stack)) == 0.0)
-		return (0);
 	flag_search(argv, &a_stack, &b_stack, &sts);
-	free_stack(&a_stack, &b_stack);
+	free_stack(&a_stack);
+	free_stack(&b_stack);
 	return (0);
 }

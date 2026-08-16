@@ -6,7 +6,7 @@
 /*   By: myazawa <myazawa@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 19:04:53 by myazawa           #+#    #+#             */
-/*   Updated: 2026/08/09 20:45:52 by myazawa          ###   ########.fr       */
+/*   Updated: 2026/08/16 15:29:45 by myazawa          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	flag_search(char **argv, t_stack **a, t_stack **b, t_stats *sts)
 		return ;
 	dis = disorder(*a, ft_lstsize(*a));
 	strategy_name = strategy_label(argv[i], dis);
-	do_bench(argv[i], a, b, sts);
+	if (dis != 0.0)
+		do_bench(argv[i], a, b, sts);
 	print_bench(sts, dis, strategy_name);
 }
